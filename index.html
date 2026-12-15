@@ -1,219 +1,428 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MC Launcher Hub — Download Minecraft Launchers</title>
-<style>
-  :root{
-    --bg:#0f1220;
-    --card:#1a1f35;
-    --card2:#232a47;
-    --accent:#7c5cff;
-    --accent2:#22d3ee;
-    --text:#eef0ff;
-    --muted:#a7adc9;
-    --green:#4ade80;
-  }
-  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,-apple-system,sans-serif}
-  body{background:linear-gradient(180deg,#0f1220 0%,#141830 100%);color:var(--text);min-height:100vh}
-  .container{max-width:900px;margin:0 auto;padding:24px 16px 60px}
-
-  header{text-align:center;padding:36px 10px 20px}
-  header h1{font-size:2rem;letter-spacing:.5px}
-  header h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-  header p{color:var(--muted);margin-top:8px;font-size:.95rem}
-  .searchbox{max-width:480px;margin:22px auto 0;display:flex}
-  .searchbox input{flex:1;padding:12px 16px;border-radius:10px 0 0 10px;border:none;background:var(--card);color:var(--text);outline:none;font-size:.95rem}
-  .searchbox input::placeholder{color:var(--muted)}
-  .searchbox button{padding:12px 18px;border:none;border-radius:0 10px 10px 0;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;font-weight:600;cursor:pointer}
-
-  /* Ads */
-  .ad{background:linear-gradient(120deg,var(--accent) 0%,#5b8cff 50%,var(--accent2) 100%);
-    border-radius:14px;padding:18px 22px;margin:26px 0;display:flex;align-items:center;justify-content:space-between;gap:14px;
-    box-shadow:0 8px 24px rgba(124,92,255,.25);flex-wrap:wrap}
-  .ad .txt h3{font-size:1.05rem;margin-bottom:4px}
-  .ad .txt p{font-size:.85rem;opacity:.9}
-  .ad .btn{background:#0f1220;color:#fff;padding:10px 20px;border-radius:8px;text-decoration:none;font-weight:600;font-size:.85rem;border:none;cursor:pointer;transition:transform .15s}
-  .ad .btn:hover{transform:scale(1.05)}
-  .ad .btn svg{width:16px;height:16px;vertical-align:middle;margin-right:6px;fill:#ff0000;background:#fff;border-radius:4px;padding:2px}
-
-  /* App cards */
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:10px}
-  .card{background:var(--card);border:1px solid #2c335c;border-radius:14px;padding:18px;transition:border-color .2s, transform .2s}
-  .card:hover{border-color:var(--accent);transform:translateY(-3px)}
-  .card .head{display:flex;align-items:center;gap:12px}
-  .card .icon{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:700}
-  .card h3{font-size:1.05rem}
-  .card .tag{display:inline-block;font-size:.7rem;color:var(--accent2);border:1px solid var(--accent2);padding:2px 8px;border-radius:20px;margin-top:3px}
-  .card p{color:var(--muted);font-size:.82rem;margin:10px 0 14px;line-height:1.5}
-  .btnrow{display:flex;gap:8px}
-  .btn{flex:1;text-align:center;padding:10px;border-radius:8px;text-decoration:none;font-weight:600;font-size:.85rem;transition:opacity .15s}
-  .btn:hover{opacity:.85}
-  .btn.dl{background:linear-gradient(90deg,#22c55e,#4ade80);color:#08210f}
-  .btn.alt{background:var(--card2);color:var(--text);border:1px solid #3a4272}
-  .free{color:var(--green);font-size:.72rem;margin-top:8px;display:flex;align-items:center;gap:5px}
-  .free::before{content:"●";font-size:.6rem}
-
-  footer{text-align:center;color:var(--muted);font-size:.78rem;margin-top:44px;line-height:1.8}
-  footer a{color:var(--accent2);text-decoration:none}
-  .disclaimer{max-width:700px;margin:16px auto 0;background:#1a1f35;border:1px dashed #3a4272;border-radius:10px;padding:14px;font-size:.75rem;color:var(--muted);line-height:1.6}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0d18">
+  <meta name="description" content="Explore popular Minecraft launchers, compare features and find official download pages in one place.">
+  <title>MC Launcher Hub — Find Your Minecraft Launcher</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0d18;
+      --surface: #121629;
+      --card: #171d33;
+      --card-hover: #1c2440;
+      --line: rgba(164, 174, 230, .14);
+      --accent: #8b72ff;
+      --accent-2: #31d5e7;
+      --text: #f2f3ff;
+      --muted: #a5acc8;
+      --green: #64e6a2;
+      --shadow: 0 18px 50px rgba(0, 0, 0, .24);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(105, 76, 230, .18), transparent 36rem),
+        radial-gradient(ellipse at 90% 12%, rgba(24, 190, 215, .10), transparent 32rem),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+    a { color: inherit; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(11, 13, 24, .82);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+    }
+    .nav { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 850; letter-spacing: -.4px; }
+    .brand-mark {
+      width: 36px; height: 36px; display: grid; place-items: center; border-radius: 11px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #080b16; font-weight: 950;
+      box-shadow: 0 6px 22px rgba(139, 114, 255, .25);
+    }
+    .brand span:last-child { font-size: 1rem; }
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: .88rem; font-weight: 650; transition: color .2s; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      padding: 9px 14px; border-radius: 10px; color: white !important;
+      background: linear-gradient(110deg, #7259ed, #279ebc);
+    }
+    .hero { text-align: center; padding: 76px 0 36px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border: 1px solid var(--line);
+      border-radius: 999px; background: rgba(23, 29, 51, .7); color: #c6caff; font-size: .76rem; font-weight: 750;
+      letter-spacing: .08em; text-transform: uppercase;
+    }
+    .eyebrow:before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); }
+    h1 { margin: 20px 0 12px; font-size: clamp(2.35rem, 6vw, 4.2rem); line-height: 1.04; letter-spacing: -.055em; }
+    h1 span { color: transparent; background: linear-gradient(95deg, #a18cff, #54d9e9); background-clip: text; -webkit-background-clip: text; }
+    .hero-copy { max-width: 650px; margin: 0 auto; color: var(--muted); font-size: 1.02rem; }
+    .hero-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 25px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px;
+      padding: 11px 17px; border: 1px solid transparent; border-radius: 11px; text-decoration: none;
+      font-size: .88rem; font-weight: 750; cursor: pointer; transition: transform .18s, filter .18s, border-color .18s;
+    }
+    .button:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .button-primary { color: #090c18; background: linear-gradient(105deg, #a18cff, #53d9e8); }
+    .button-quiet { color: var(--text); background: rgba(23, 29, 51, .78); border-color: var(--line); }
+    .quick-facts { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+    .fact { padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; color: var(--muted); background: rgba(18, 22, 41, .7); font-size: .78rem; }
+    .fact strong { color: var(--text); }
+    .section { padding: 34px 0 22px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 18px; }
+    .section-heading h2 { margin: 0; font-size: clamp(1.4rem, 3vw, 1.9rem); letter-spacing: -.035em; }
+    .section-heading p { margin: 5px 0 0; color: var(--muted); font-size: .88rem; }
+    .search-panel {
+      display: flex; align-items: center; gap: 10px; padding: 10px; border: 1px solid var(--line);
+      border-radius: 15px; background: rgba(18, 22, 41, .86); box-shadow: var(--shadow);
+    }
+    .search-icon { padding-left: 8px; color: #aeb5d6; font-size: 1.1rem; }
+    .search-panel input {
+      flex: 1; min-width: 0; padding: 9px 4px; border: 0; outline: 0; color: var(--text); background: transparent;
+      font: inherit; font-size: .92rem;
+    }
+    .search-panel input::placeholder { color: #7f87a7; }
+    .clear-button {
+      border: 1px solid var(--line); border-radius: 9px; padding: 8px 12px; color: var(--muted);
+      background: #1a2038; font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer;
+    }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 18px; }
+    .filter {
+      padding: 8px 13px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted);
+      background: rgba(18, 22, 41, .72); font: inherit; font-size: .78rem; font-weight: 700; cursor: pointer;
+      transition: all .18s;
+    }
+    .filter:hover { border-color: rgba(139, 114, 255, .55); color: var(--text); }
+    .filter.active { border-color: transparent; color: #090c18; background: linear-gradient(105deg, #a18cff, #53d9e8); }
+    .results-line { display: flex; justify-content: space-between; gap: 12px; margin: 0 2px 12px; color: var(--muted); font-size: .78rem; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+    .card {
+      min-width: 0; display: flex; flex-direction: column; padding: 18px; border: 1px solid var(--line);
+      border-radius: 17px; background: linear-gradient(155deg, rgba(27, 34, 60, .96), rgba(18, 22, 41, .98));
+      box-shadow: 0 10px 28px rgba(0, 0, 0, .12); transition: transform .2s, border-color .2s, background .2s;
+    }
+    .card:hover { transform: translateY(-4px); border-color: rgba(139, 114, 255, .55); background: var(--card-hover); }
+    .card-head { display: flex; align-items: center; gap: 12px; }
+    .app-icon {
+      width: 48px; height: 48px; flex: 0 0 48px; display: grid; place-items: center; border-radius: 14px;
+      color: #fff; background: linear-gradient(135deg, #7055e9, #20a9c3); font-size: 1.25rem; font-weight: 900;
+      box-shadow: 0 8px 20px rgba(75, 100, 220, .18);
+    }
+    .card h3 { margin: 0; font-size: 1rem; letter-spacing: -.02em; }
+    .platform { display: block; margin-top: 3px; color: #9ba5ca; font-size: .7rem; }
+    .category-label {
+      display: inline-flex; align-self: flex-start; margin-top: 14px; padding: 4px 8px; border-radius: 7px;
+      color: #aeeaf0; background: rgba(49, 213, 231, .08); border: 1px solid rgba(49, 213, 231, .18);
+      font-size: .67rem; font-weight: 750;
+    }
+    .card p { min-height: 61px; margin: 11px 0 16px; color: var(--muted); font-size: .81rem; line-height: 1.6; }
+    .card-bottom { margin-top: auto; }
+    .btn-row { display: flex; gap: 8px; }
+    .btn-row .button { flex: 1; min-width: 0; padding: 9px 10px; font-size: .77rem; }
+    .card-note { display: flex; align-items: center; gap: 6px; margin-top: 11px; color: var(--green); font-size: .7rem; font-weight: 700; }
+    .card-note:before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .no-results {
+      display: none; padding: 34px 18px; border: 1px dashed var(--line); border-radius: 15px;
+      color: var(--muted); text-align: center; background: rgba(18, 22, 41, .55);
+    }
+    .no-results strong { display: block; margin-bottom: 5px; color: var(--text); }
+    .promo {
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; margin: 34px 0;
+      padding: 22px 24px; border: 1px solid rgba(173, 158, 255, .28); border-radius: 18px;
+      background: linear-gradient(110deg, rgba(112, 85, 233, .24), rgba(32, 169, 195, .14));
+    }
+    .promo h3 { margin: 0 0 4px; font-size: 1rem; }
+    .promo p { margin: 0; color: var(--muted); font-size: .82rem; }
+    .promo .button { flex: 0 0 auto; color: white; background: #171c31; border-color: rgba(255,255,255,.12); }
+    .guide-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .guide {
+      padding: 17px; border: 1px solid var(--line); border-radius: 15px; background: rgba(18, 22, 41, .72);
+    }
+    .guide .guide-icon { font-size: 1.35rem; }
+    .guide h3 { margin: 9px 0 5px; font-size: .92rem; }
+    .guide p { margin: 0; color: var(--muted); font-size: .78rem; line-height: 1.6; }
+    .notice {
+      margin: 28px 0 0; padding: 16px 18px; border: 1px solid rgba(255, 194, 104, .22);
+      border-radius: 13px; color: #b9bfd8; background: rgba(255, 194, 104, .055); font-size: .76rem; line-height: 1.7;
+    }
+    .notice strong { color: #ffd28b; }
+    footer { margin-top: 50px; padding: 24px 0 30px; border-top: 1px solid var(--line); color: #858eaf; text-align: center; font-size: .76rem; line-height: 1.9; }
+    footer a { color: #a9eaf1; text-decoration: none; }
+    .footer-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-top: 5px; }
+    [hidden] { display: none !important; }
+    @media (max-width: 850px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .guide-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .container { width: min(100% - 28px, 520px); }
+      .nav { min-height: 60px; }
+      .nav-links { gap: 13px; }
+      .nav-links a { font-size: .76rem; }
+      .nav-links a:first-child { display: none; }
+      .nav-cta { padding: 8px 10px; }
+      .hero { padding: 56px 0 27px; }
+      .hero-copy { font-size: .9rem; }
+      .section { padding-top: 27px; }
+      .section-heading { align-items: start; flex-direction: column; gap: 4px; }
+      .grid { grid-template-columns: 1fr; gap: 12px; }
+      .card { padding: 17px; }
+      .card p { min-height: 0; }
+      .promo { align-items: flex-start; flex-direction: column; padding: 19px; }
+      .guide-grid { grid-template-columns: 1fr; }
+      .search-panel { gap: 6px; }
+      .search-panel input { font-size: .84rem; }
+      .clear-button { padding: 8px 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *:before, *:after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
 </head>
 <body>
-<div class="container">
-
-  <header>
-    <h1>MC <span>Launcher Hub</span></h1>
-    <p>Fast & safe download links for popular Minecraft launchers — updated regularly.</p>
-    <div class="searchbox">
-      <input type="text" id="search" placeholder="Search a launcher..." onkeyup="filterCards()">
-      <button onclick="document.getElementById('search').value='';filterCards()">Clear</button>
-    </div>
-  </header>
-
-  <!-- ================= YT AD 1 ================= -->
-  <div class="ad" data-ad>
-    <div class="txt">
-      <h3>🎮 Subscribe to my YouTube Channel!</h3>
-      <p>Minecraft gameplay, launcher tutorials & modding guides — new videos every week.</p>
-    </div>
-    <a class="btn" href="https://www.youtube.com/@ItsOftiplex" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12z"/></svg>
-      Subscribe
-    </a>
+  <div class="topbar">
+    <nav class="container nav" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="MC Launcher Hub home">
+        <span class="brand-mark">MC</span><span>Launcher Hub</span>
+      </a>
+      <div class="nav-links">
+        <a href="#launchers">Launchers</a>
+        <a href="#choose">How to choose</a>
+        <a class="nav-cta" href="https://www.youtube.com/@ItsOftiplex" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+      </div>
+    </nav>
   </div>
 
-  <!-- ================= LAUNCHER CARDS =================
-       HOW TO ADD A NEW APP: copy a <div class="card"> block below,
-       change the name, icon letter, description, tag, and the href links. -->
-  <div class="grid" id="grid">
+  <main id="top">
+    <section class="container hero">
+      <div class="eyebrow">Your Minecraft launcher guide</div>
+      <h1>Find the right <span>launcher.</span></h1>
+      <p class="hero-copy">Compare popular Minecraft launchers, explore what each one is good at, and jump straight to its official website or download page.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#launchers">Explore launchers <span aria-hidden="true">↓</span></a>
+        <a class="button button-quiet" href="https://www.youtube.com/@ItsOftiplex" target="_blank" rel="noopener noreferrer">Watch tutorials ↗</a>
+      </div>
+      <div class="quick-facts" aria-label="Website highlights">
+        <span class="fact"><strong>9</strong> launcher options</span>
+        <span class="fact"><strong>Official</strong> source links</span>
+        <span class="fact"><strong>Free</strong> options included</span>
+      </div>
+    </section>
 
-    <div class="card" data-name="tlauncher t launcher">
-      <div class="head">
-        <div class="icon">T</div>
-        <div><h3>TLauncher</h3><span class="tag">Windows · Java</span></div>
+    <section class="container section" id="launchers">
+      <div class="section-heading">
+        <div>
+          <h2>Explore launchers</h2>
+          <p>Search by name or filter by what you need.</p>
+        </div>
       </div>
-      <p>The most popular free Minecraft launcher with skins system, mods and OptiFine built-in.</p>
-      <div class="btnrow">
-        <a class="btn dl" href="https://tlauncher.org/en/" target="_blank" rel="noopener">⬇ Download</a>
-        <a class="btn alt" href="https://tlauncher.org/en/" target="_blank" rel="noopener">Website</a>
-      </div>
-      <div class="free">Free</div>
-    </div>
 
-    <div class="card" data-name="prism launcher prism">
-      <div class="head">
-        <div class="icon">P</div>
-        <div><h3>Prism Launcher</h3><span class="tag">Win · Mac · Linux</span></div>
+      <div class="search-panel" role="search">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="search" type="search" placeholder="Search launchers, features or platforms..." autocomplete="off" aria-label="Search launchers">
+        <button class="clear-button" id="clearSearch" type="button">Clear</button>
       </div>
-      <p>Clean, open-source launcher with easy modpack installs. Great for Fabric & Forge.</p>
-      <div class="btnrow">
-        <a class="btn dl" href="https://prismlauncher.org/download/" target="_blank" rel="noopener">⬇ Download</a>
-        <a class="btn alt" href="https://prismlauncher.org/" target="_blank" rel="noopener">Website</a>
-      </div>
-      <div class="free">Free & Open Source</div>
-    </div>
 
-    <div class="card" data-name="sklauncher sk launcher">
-      <div class="head">
-        <div class="icon">S</div>
-        <div><h3>SKLauncher</h3><span class="tag">Windows · Java</span></div>
+      <div class="filters" role="group" aria-label="Filter launchers">
+        <button class="filter active" type="button" data-filter="all" aria-pressed="true">All launchers</button>
+        <button class="filter" type="button" data-filter="modded" aria-pressed="false">Modded & modpacks</button>
+        <button class="filter" type="button" data-filter="lightweight" aria-pressed="false">Lightweight</button>
+        <button class="filter" type="button" data-filter="pvp" aria-pressed="false">PvP & performance</button>
+        <button class="filter" type="button" data-filter="official" aria-pressed="false">Official</button>
       </div>
-      <p>Lightweight and fast launcher with clean UI, skins support and quick version switching.</p>
-      <div class="btnrow">
-        <a class="btn dl" href="https://skmedix.pl/downloads/" target="_blank" rel="noopener">⬇ Download</a>
-        <a class="btn alt" href="https://skmedix.pl/" target="_blank" rel="noopener">Website</a>
-      </div>
-      <div class="free">Free</div>
-    </div>
 
-    <div class="card" data-name="badlion client">
-      <div class="head">
-        <div class="icon">B</div>
-        <div><h3>Badlion Client</h3><span class="tag">Win · Mac · Linux</span></div>
-      </div>
-      <p>All-in-one PvP client with FPS boosts, mods and anticheat for servers like Hypixel.</p>
-      <div class="btnrow">
-        <a class="btn dl" href="https://client.badlion.com/" target="_blank" rel="noopener">⬇ Download</a>
-        <a class="btn alt" href="https://www.badlion.net/" target="_blank" rel="noopener">Website</a>
-      </div>
-      <div class="free">Free</div>
-    </div>
+      <div class="results-line"><span id="resultCount" aria-live="polite">Showing 9 launchers</span><span>Choose a card to learn more</span></div>
 
-    <div class="card" data-name="lunar client">
-      <div class="head">
-        <div class="icon">L</div>
-        <div><h3>Lunar Client</h3><span class="tag">Win · Mac · Linux</span></div>
+      <div class="grid" id="grid">
+        <article class="card" data-name="tlauncher t launcher skins mods optifine java windows" data-category="modded">
+          <div class="card-head"><div class="app-icon">T</div><div><h3>TLauncher</h3><span class="platform">Windows · macOS · Linux</span></div></div>
+          <span class="category-label">Third-party launcher</span>
+          <p>A third-party launcher with version selection and additional customization features. Review its account, privacy and licensing terms before using it.</p>
+          <div class="card-bottom"><div class="btn-row">
+            <a class="button button-primary" href="https://tlauncher.org/en/" target="_blank" rel="noopener noreferrer">Official site ↗</a>
+            <a class="button button-quiet" href="https://tlauncher.org/en/" target="_blank" rel="noopener noreferrer">Details</a>
+          </div><div class="card-note">Check terms before installing</div></div>
+        </article>
+
+        <article class="card" data-name="prism launcher prism open source fabric forge quilt modpacks instances linux windows mac" data-category="modded lightweight">
+          <div class="card-head"><div class="app-icon">P</div><div><h3>Prism Launcher</h3><span class="platform">Windows · macOS · Linux</span></div></div>
+          <span class="category-label">Modded & modpacks</span>
+          <p>Open-source launcher focused on managing separate game instances, mod loaders and modpacks with detailed control.</p>
+          <div class="card-bottom"><div class="btn-row">
+            <a class="button button-primary" href="https://prismlauncher.org/download/" target="_blank" rel="noopener noreferrer">Download ↗</a>
+            <a class="button button-quiet" href="https://prismlauncher.org/" target="_blank" rel="noopener noreferrer">Website</a>
+          </div><div class="card-note">Free & open source</div></div>
+        </article>
+
+        <article class="card" data-name="sklauncher sk launcher lightweight java windows skins versions" data-category="lightweight">
+          <div class="card-head"><div class="app-icon">SK</div><div><h3>SKLauncher</h3><span class="platform">Windows · macOS · Linux</span></div></div>
+          <span class="category-label">Simple setup</span>
+          <p>A third-party Java launcher offering version management and a straightforward interface. Check account requirements before use.</p>
+          <div class="card-bottom"><div class="btn-row">
+            <a class="button button-primary" href="https://skmedix.pl/downloads/" target="_blank" rel="noopener noreferrer">Download ↗</a>
+            <a class="button button-quiet" href="https://skmedix.pl/" target="_blank" rel="noopener noreferrer">Website</a>
+          </div><div class="card-note">Third-party project</div></div>
+        </article>
+
+        <article class="card" data-name="badlion client pvp fps performance mods windows mac" data-category="pvp">
+          <div class="card-head"><div class="app-icon">B</div><div><h3>Badlion Client</h3><span class="platform">Windows · macOS</span></div></div>
+          <span class="category-label">PvP & performance</span>
+          <p>Client with built-in PvP-focused features, mods and performance options for players who enjoy competitive servers.</p>
+          <div class="card-bottom"><div class="btn-row">
+            <a class="button button-primary" href="https://client.badlion.com/" target="_blank" rel="noopener noreferrer">Download ↗</a>
+            <a class="button button-quiet" href="https://www.badlion.net/" target="_blank" rel="noopener noreferrer">Website</a>
+          </div><div class="card-note">Free features available</div></div>
+        </article>
+
+        <article class="card" data-name="lunar client fps pvp performance mods windows mac linux" data-category="pvp">
+          <div class="card-head"><div class="app-icon">L</div><div><h3>Lunar Client</h3><span class="platform">Windows · macOS · Linux</span></div></div>
+          <span class="category-label">PvP & performance</span>
+          <p>Popular client with integrated mods and quality-of-life features, especially for multiplayer and PvP gameplay.</p>
+          <div class="card-bottom"><div class="btn-row">
+            <a class="button button-primary" href="https://www.lunarclient.com/download" target="_blank" rel="noopener noreferrer">Download ↗</a>
+            <a class="button button-quiet" href="https://www.lunarclient.com/" target="_blank" rel="noopener noreferrer">Website</a>
+          </div><div class="card-note">Free features available</div></div>
+        </article>
+
+        <article class="card" data-name="minecraft official launcher microsoft mojang java bedrock windows mac official" data-category="official">
+          <div class="card-head"><div class="app-icon">M</div><div><h3>Official Minecraft Launcher</h3><span class="platform">Windows · macOS</span></div></div>
+          <span class="category-label">Official launcher</span>
+          <p>The official launcher from Minecraft for accessing supported Java and Bedrock editions with an eligible game license.</p>
+          <div class="card-bottom"><div class="btn-row">
+            <a class="button button-primary" href="https://www.minecraft.net/download" target="_blank" rel="noopener noreferrer">Download ↗</a>
+            <a class="button button-quiet" href="https://www.minecraft.net/" target="_blank" rel="noopener noreferrer">Website</a>
+          </div><div class="card-note">Official Minecraft software</div></div>
+        </article>
+
+        <article class="card" data-name="modrinth app mods modpacks resource packs shaders open source fabric forge quilt" data-category="modded">
+          <div class="card-head"><div class="app-icon">MR</div><div><h3>Modrinth App</h3><span class="platform">Windows · macOS · Linux</span></div></div>
+          <span class="category-label">Mods & modpacks</span>
+          <p>Launcher and mod manager built around the Modrinth ecosystem for discovering and managing mods, modpacks and more.</p>
+          <div class="card-bottom"><div class="btn-row">
+            <a class="button button-primary" href="https://modrinth.com/app" target="_blank" rel="noopener noreferrer">Download ↗</a>
+            <a class="button button-quiet" href="https://modrinth.com/" target="_blank" rel="noopener noreferrer">Website</a>
+          </div><div class="card-note">Free to use</div></div>
+        </article>
+
+        <article class="card" data-name="atlauncher modpacks mods instances fabric forge curseforge lightweight" data-category="modded">
+          <div class="card-head"><div class="app-icon">AT</div><div><h3>ATLauncher</h3><span class="platform">Windows · macOS · Linux</span></div></div>
+          <span class="category-label">Modpacks & instances</span>
+          <p>Launcher designed around installing and managing Minecraft modpacks, with tools for creating and maintaining instances.</p>
+          <div class="card-bottom"><div class="btn-row">
+            <a class="button button-primary" href="https://atlauncher.com/downloads" target="_blank" rel="noopener noreferrer">Download ↗</a>
+            <a class="button button-quiet" href="https://atlauncher.com/" target="_blank" rel="noopener noreferrer">Website</a>
+          </div><div class="card-note">Free to use</div></div>
+        </article>
+
+        <article class="card" data-name="curseforge app modpacks mods minecraft overwolf" data-category="modded">
+          <div class="card-head"><div class="app-icon">CF</div><div><h3>CurseForge</h3><span class="platform">Windows · macOS</span></div></div>
+          <span class="category-label">Modpacks & mods</span>
+          <p>App for browsing, installing and managing Minecraft modpacks and supported mods from the CurseForge ecosystem.</p>
+          <div class="card-bottom"><div class="btn-row">
+            <a class="button button-primary" href="https://www.curseforge.com/download/app" target="_blank" rel="noopener noreferrer">Download ↗</a>
+            <a class="button button-quiet" href="https://www.curseforge.com/minecraft" target="_blank" rel="noopener noreferrer">Minecraft mods</a>
+          </div><div class="card-note">Free features available</div></div>
+        </article>
       </div>
-      <p>Trusted FPS-boost client with built-in mods, cosmetics and one-click version install.</p>
-      <div class="btnrow">
-        <a class="btn dl" href="https://www.lunarclient.com/download" target="_blank" rel="noopener">⬇ Download</a>
-        <a class="btn alt" href="https://www.lunarclient.com/" target="_blank" rel="noopener">Website</a>
+
+      <div class="no-results" id="noResults"><strong>No launchers found</strong>Try another search term or choose a different category.</div>
+    </section>
+
+    <section class="container" id="choose">
+      <div class="section-heading">
+        <div><h2>How to choose</h2><p>A few quick tips before you install a launcher.</p></div>
       </div>
-      <div class="free">Free</div>
-    </div>
-
-    <div class="card" data-name="minecraft official launcher bedrock java">
-      <div class="head">
-        <div class="icon">M</div>
-        <div><h3>Official Minecraft Launcher</h3><span class="tag">Win · Mac · Linux</span></div>
+      <div class="guide-grid">
+        <article class="guide"><div class="guide-icon">🧩</div><h3>Want mods or modpacks?</h3><p>Look at Prism Launcher, Modrinth App, ATLauncher or CurseForge for instance and modpack management.</p></article>
+        <article class="guide"><div class="guide-icon">⚔️</div><h3>Mostly play PvP?</h3><p>Compare Lunar Client and Badlion Client features, supported versions and server compatibility.</p></article>
+        <article class="guide"><div class="guide-icon">🛡️</div><h3>Prefer the official option?</h3><p>Use the official Minecraft Launcher and sign in with the Microsoft account that owns the game.</p></article>
       </div>
-      <p>Mojang's official launcher for Java & Bedrock — requires a purchased Minecraft account.</p>
-      <div class="btnrow">
-        <a class="btn dl" href="https://www.minecraft.net/download" target="_blank" rel="noopener">⬇ Download</a>
-        <a class="btn alt" href="https://www.minecraft.net/" target="_blank" rel="noopener">Website</a>
+
+      <div class="promo">
+        <div><h3>🎮 More Minecraft guides on YouTube</h3><p>Watch launcher tutorials, gameplay and practical Minecraft tips on ItsOftiplex.</p></div>
+        <a class="button" href="https://www.youtube.com/@ItsOftiplex" target="_blank" rel="noopener noreferrer">Visit channel ↗</a>
       </div>
-      <div class="free">Account Required</div>
-    </div>
 
-  </div>
-
-  <!-- ================= YT AD 2 ================= -->
-  <div class="ad" data-ad>
-    <div class="txt">
-      <h3>▶ Watch: Best Launchers Compared (2026)</h3>
-      <p>See FPS tests, features & which launcher is right for your PC — on my channel.</p>
-    </div>
-    <a class="btn" href="https://www.youtube.com/@ItsOftiplex" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12z"/></svg>
-      Watch Now
-    </a>
-  </div>
-
-  <div class="disclaimer">
-    ⚠️ <b>Disclaimer:</b> This site only links to the official websites of each launcher. We do not host
-    any files. "Minecraft" is a trademark of Mojang / Microsoft. Third-party launchers listed here
-    are property of their respective owners. Always download from the official links provided.
-  </div>
-
-  <!-- ================= YT AD 3 ================= -->
-  <div class="ad" data-ad>
-    <div class="txt">
-      <h3>🔥 Free FPS Boost Guide — New Video</h3>
-      <p>Step-by-step settings to double your FPS in Minecraft. Check it out!</p>
-    </div>
-    <a class="btn" href="https://www.youtube.com/@ItsOftiplex" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12z"/></svg>
-      Watch
-    </a>
-  </div>
+      <div class="notice">
+        <strong>Important:</strong> MC Launcher Hub is an independent guide and is not affiliated with Mojang or Microsoft. We do not host or distribute launcher files. Launcher names and trademarks belong to their respective owners. Always check the publisher, licensing, account requirements and privacy policy, and download only from the linked publisher website. Features and platform support can change; verify details on each official site.
+      </div>
+    </section>
+  </main>
 
   <footer>
-    <p>© 2026 MC Launcher Hub · Made with ❤️ by <a href="https://www.youtube.com/@ItsOftiplex" target="_blank" rel="noopener">ItsOftiplex</a></p>
-    <p>All downloads link to official sources.</p>
+    <div>© <span id="year">2026</span> MC Launcher Hub · Made with ❤️ by <a href="https://www.youtube.com/@ItsOftiplex" target="_blank" rel="noopener noreferrer">ItsOftiplex</a></div>
+    <div class="footer-links"><a href="#launchers">Browse launchers</a><a href="#choose">How to choose</a><a href="https://www.youtube.com/@ItsOftiplex" target="_blank" rel="noopener noreferrer">YouTube</a></div>
+    <div>Independent resource · Not affiliated with Mojang or Microsoft.</div>
   </footer>
 
-</div>
+  <script>
+    (function () {
+      const searchInput = document.getElementById('search');
+      const clearButton = document.getElementById('clearSearch');
+      const cards = Array.from(document.querySelectorAll('#grid .card'));
+      const filters = Array.from(document.querySelectorAll('.filter'));
+      const resultCount = document.getElementById('resultCount');
+      const noResults = document.getElementById('noResults');
+      let activeFilter = 'all';
 
-<script>
-function filterCards(){
-  const q = document.getElementById('search').value.toLowerCase().trim();
-  document.querySelectorAll('#grid .card').forEach(c=>{
-    const name = c.querySelector('h3').textContent.toLowerCase() + ' ' + (c.dataset.name||'');
-    c.style.display = name.includes(q) ? '' : 'none';
-  });
-}
-</script>
+      function applyFilters() {
+        const query = searchInput.value.toLocaleLowerCase().trim();
+        let visible = 0;
+
+        cards.forEach(function (card) {
+          const searchableText = (card.innerText + ' ' + (card.dataset.name || '')).toLocaleLowerCase();
+          const matchesSearch = !query || searchableText.includes(query);
+          const categories = (card.dataset.category || '').split(/\s+/);
+          const matchesCategory = activeFilter === 'all' || categories.includes(activeFilter);
+          const show = matchesSearch && matchesCategory;
+          card.hidden = !show;
+          if (show) visible += 1;
+        });
+
+        resultCount.textContent = 'Showing ' + visible + ' of ' + cards.length + ' launchers';
+        noResults.style.display = visible ? 'none' : 'block';
+      }
+
+      searchInput.addEventListener('input', applyFilters);
+      clearButton.addEventListener('click', function () {
+        searchInput.value = '';
+        activeFilter = 'all';
+        filters.forEach(function (button) {
+          const active = button.dataset.filter === 'all';
+          button.classList.toggle('active', active);
+          button.setAttribute('aria-pressed', String(active));
+        });
+        applyFilters();
+        searchInput.focus();
+      });
+
+      filters.forEach(function (button) {
+        button.addEventListener('click', function () {
+          activeFilter = button.dataset.filter;
+          filters.forEach(function (item) {
+            const active = item === button;
+            item.classList.toggle('active', active);
+            item.setAttribute('aria-pressed', String(active));
+          });
+          applyFilters();
+        });
+      });
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+      applyFilters();
+    }());
+  </script>
 </body>
 </html>
