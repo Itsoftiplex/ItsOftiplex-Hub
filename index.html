@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MC Launcher Hub — Download Minecraft Launchers</title>
+<style>
+  :root{
+    --bg:#0f1220;
+    --card:#1a1f35;
+    --card2:#232a47;
+    --accent:#7c5cff;
+    --accent2:#22d3ee;
+    --text:#eef0ff;
+    --muted:#a7adc9;
+    --green:#4ade80;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,-apple-system,sans-serif}
+  body{background:linear-gradient(180deg,#0f1220 0%,#141830 100%);color:var(--text);min-height:100vh}
+  .container{max-width:900px;margin:0 auto;padding:24px 16px 60px}
+
+  header{text-align:center;padding:36px 10px 20px}
+  header h1{font-size:2rem;letter-spacing:.5px}
+  header h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  header p{color:var(--muted);margin-top:8px;font-size:.95rem}
+  .searchbox{max-width:480px;margin:22px auto 0;display:flex}
+  .searchbox input{flex:1;padding:12px 16px;border-radius:10px 0 0 10px;border:none;background:var(--card);color:var(--text);outline:none;font-size:.95rem}
+  .searchbox input::placeholder{color:var(--muted)}
+  .searchbox button{padding:12px 18px;border:none;border-radius:0 10px 10px 0;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;font-weight:600;cursor:pointer}
+
+  /* Ads */
+  .ad{background:linear-gradient(120deg,var(--accent) 0%,#5b8cff 50%,var(--accent2) 100%);
+    border-radius:14px;padding:18px 22px;margin:26px 0;display:flex;align-items:center;justify-content:space-between;gap:14px;
+    box-shadow:0 8px 24px rgba(124,92,255,.25);flex-wrap:wrap}
+  .ad .txt h3{font-size:1.05rem;margin-bottom:4px}
+  .ad .txt p{font-size:.85rem;opacity:.9}
+  .ad .btn{background:#0f1220;color:#fff;padding:10px 20px;border-radius:8px;text-decoration:none;font-weight:600;font-size:.85rem;border:none;cursor:pointer;transition:transform .15s}
+  .ad .btn:hover{transform:scale(1.05)}
+  .ad .btn svg{width:16px;height:16px;vertical-align:middle;margin-right:6px;fill:#ff0000;background:#fff;border-radius:4px;padding:2px}
+
+  /* App cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:10px}
+  .card{background:var(--card);border:1px solid #2c335c;border-radius:14px;padding:18px;transition:border-color .2s, transform .2s}
+  .card:hover{border-color:var(--accent);transform:translateY(-3px)}
+  .card .head{display:flex;align-items:center;gap:12px}
+  .card .icon{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:700}
+  .card h3{font-size:1.05rem}
+  .card .tag{display:inline-block;font-size:.7rem;color:var(--accent2);border:1px solid var(--accent2);padding:2px 8px;border-radius:20px;margin-top:3px}
+  .card p{color:var(--muted);font-size:.82rem;margin:10px 0 14px;line-height:1.5}
+  .btnrow{display:flex;gap:8px}
+  .btn{flex:1;text-align:center;padding:10px;border-radius:8px;text-decoration:none;font-weight:600;font-size:.85rem;transition:opacity .15s}
+  .btn:hover{opacity:.85}
+  .btn.dl{background:linear-gradient(90deg,#22c55e,#4ade80);color:#08210f}
+  .btn.alt{background:var(--card2);color:var(--text);border:1px solid #3a4272}
+  .free{color:var(--green);font-size:.72rem;margin-top:8px;display:flex;align-items:center;gap:5px}
+  .free::before{content:"●";font-size:.6rem}
+
+  footer{text-align:center;color:var(--muted);font-size:.78rem;margin-top:44px;line-height:1.8}
+  footer a{color:var(--accent2);text-decoration:none}
+  .disclaimer{max-width:700px;margin:16px auto 0;background:#1a1f35;border:1px dashed #3a4272;border-radius:10px;padding:14px;font-size:.75rem;color:var(--muted);line-height:1.6}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <h1>MC <span>Launcher Hub</span></h1>
+    <p>Fast & safe download links for popular Minecraft launchers — updated regularly.</p>
+    <div class="searchbox">
+      <input type="text" id="search" placeholder="Search a launcher..." onkeyup="filterCards()">
+      <button onclick="document.getElementById('search').value='';filterCards()">Clear</button>
+    </div>
+  </header>
+
+  <!-- ================= YT AD 1 ================= -->
+  <div class="ad" data-ad>
+    <div class="txt">
+      <h3>🎮 Subscribe to my YouTube Channel!</h3>
+      <p>Minecraft gameplay, launcher tutorials & modding guides — new videos every week.</p>
+    </div>
+    <a class="btn" href="https://www.youtube.com/@ItsOftiplex" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12z"/></svg>
+      Subscribe
+    </a>
+  </div>
+
+  <!-- ================= LAUNCHER CARDS =================
+       HOW TO ADD A NEW APP: copy a <div class="card"> block below,
+       change the name, icon letter, description, tag, and the href links. -->
+  <div class="grid" id="grid">
+
+    <div class="card" data-name="tlauncher t launcher">
+      <div class="head">
+        <div class="icon">T</div>
+        <div><h3>TLauncher</h3><span class="tag">Windows · Java</span></div>
+      </div>
+      <p>The most popular free Minecraft launcher with skins system, mods and OptiFine built-in.</p>
+      <div class="btnrow">
+        <a class="btn dl" href="https://tlauncher.org/en/" target="_blank" rel="noopener">⬇ Download</a>
+        <a class="btn alt" href="https://tlauncher.org/en/" target="_blank" rel="noopener">Website</a>
+      </div>
+      <div class="free">Free</div>
+    </div>
+
+    <div class="card" data-name="prism launcher prism">
+      <div class="head">
+        <div class="icon">P</div>
+        <div><h3>Prism Launcher</h3><span class="tag">Win · Mac · Linux</span></div>
+      </div>
+      <p>Clean, open-source launcher with easy modpack installs. Great for Fabric & Forge.</p>
+      <div class="btnrow">
+        <a class="btn dl" href="https://prismlauncher.org/download/" target="_blank" rel="noopener">⬇ Download</a>
+        <a class="btn alt" href="https://prismlauncher.org/" target="_blank" rel="noopener">Website</a>
+      </div>
+      <div class="free">Free & Open Source</div>
+    </div>
+
+    <div class="card" data-name="sklauncher sk launcher">
+      <div class="head">
+        <div class="icon">S</div>
+        <div><h3>SKLauncher</h3><span class="tag">Windows · Java</span></div>
+      </div>
+      <p>Lightweight and fast launcher with clean UI, skins support and quick version switching.</p>
+      <div class="btnrow">
+        <a class="btn dl" href="https://skmedix.pl/downloads/" target="_blank" rel="noopener">⬇ Download</a>
+        <a class="btn alt" href="https://skmedix.pl/" target="_blank" rel="noopener">Website</a>
+      </div>
+      <div class="free">Free</div>
+    </div>
+
+    <div class="card" data-name="badlion client">
+      <div class="head">
+        <div class="icon">B</div>
+        <div><h3>Badlion Client</h3><span class="tag">Win · Mac · Linux</span></div>
+      </div>
+      <p>All-in-one PvP client with FPS boosts, mods and anticheat for servers like Hypixel.</p>
+      <div class="btnrow">
+        <a class="btn dl" href="https://client.badlion.com/" target="_blank" rel="noopener">⬇ Download</a>
+        <a class="btn alt" href="https://www.badlion.net/" target="_blank" rel="noopener">Website</a>
+      </div>
+      <div class="free">Free</div>
+    </div>
+
+    <div class="card" data-name="lunar client">
+      <div class="head">
+        <div class="icon">L</div>
+        <div><h3>Lunar Client</h3><span class="tag">Win · Mac · Linux</span></div>
+      </div>
+      <p>Trusted FPS-boost client with built-in mods, cosmetics and one-click version install.</p>
+      <div class="btnrow">
+        <a class="btn dl" href="https://www.lunarclient.com/download" target="_blank" rel="noopener">⬇ Download</a>
+        <a class="btn alt" href="https://www.lunarclient.com/" target="_blank" rel="noopener">Website</a>
+      </div>
+      <div class="free">Free</div>
+    </div>
+
+    <div class="card" data-name="minecraft official launcher bedrock java">
+      <div class="head">
+        <div class="icon">M</div>
+        <div><h3>Official Minecraft Launcher</h3><span class="tag">Win · Mac · Linux</span></div>
+      </div>
+      <p>Mojang's official launcher for Java & Bedrock — requires a purchased Minecraft account.</p>
+      <div class="btnrow">
+        <a class="btn dl" href="https://www.minecraft.net/download" target="_blank" rel="noopener">⬇ Download</a>
+        <a class="btn alt" href="https://www.minecraft.net/" target="_blank" rel="noopener">Website</a>
+      </div>
+      <div class="free">Account Required</div>
+    </div>
+
+  </div>
+
+  <!-- ================= YT AD 2 ================= -->
+  <div class="ad" data-ad>
+    <div class="txt">
+      <h3>▶ Watch: Best Launchers Compared (2026)</h3>
+      <p>See FPS tests, features & which launcher is right for your PC — on my channel.</p>
+    </div>
+    <a class="btn" href="https://www.youtube.com/@ItsOftiplex" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12z"/></svg>
+      Watch Now
+    </a>
+  </div>
+
+  <div class="disclaimer">
+    ⚠️ <b>Disclaimer:</b> This site only links to the official websites of each launcher. We do not host
+    any files. "Minecraft" is a trademark of Mojang / Microsoft. Third-party launchers listed here
+    are property of their respective owners. Always download from the official links provided.
+  </div>
+
+  <!-- ================= YT AD 3 ================= -->
+  <div class="ad" data-ad>
+    <div class="txt">
+      <h3>🔥 Free FPS Boost Guide — New Video</h3>
+      <p>Step-by-step settings to double your FPS in Minecraft. Check it out!</p>
+    </div>
+    <a class="btn" href="https://www.youtube.com/@ItsOftiplex" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12z"/></svg>
+      Watch
+    </a>
+  </div>
+
+  <footer>
+    <p>© 2026 MC Launcher Hub · Made with ❤️ by <a href="https://www.youtube.com/@ItsOftiplex" target="_blank" rel="noopener">ItsOftiplex</a></p>
+    <p>All downloads link to official sources.</p>
+  </footer>
+
+</div>
+
+<script>
+function filterCards(){
+  const q = document.getElementById('search').value.toLowerCase().trim();
+  document.querySelectorAll('#grid .card').forEach(c=>{
+    const name = c.querySelector('h3').textContent.toLowerCase() + ' ' + (c.dataset.name||'');
+    c.style.display = name.includes(q) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>
