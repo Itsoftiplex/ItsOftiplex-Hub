@@ -16,14 +16,13 @@
     .profile h1{margin:0;font-size:1.65rem;letter-spacing:-.045em}
     .profile h1 span{color:#ff5555}
     .profile p{margin:8px 0 0;color:var(--muted);font-size:.92rem}
-    .label{margin:25px 4px 11px;color:#9fa8cb;font-size:.72rem;font-weight:850;letter-spacing:.15em;text-transform:uppercase}
-    .link-card{position:relative;display:flex;align-items:center;gap:14px;width:100%;padding:15px 16px;margin:11px 0;text-decoration:none;color:var(--text);border:1px solid var(--line);border-radius:17px;background:linear-gradient(115deg,rgba(23,29,51,.96),rgba(18,22,41,.94));box-shadow:0 12px 32px rgba(0,0,0,.16);transition:transform .18s,border-color .18s,background .18s}
-    .link-card:hover{transform:translateY(-3px);border-color:rgba(139,114,255,.62);background:linear-gradient(115deg,rgba(39,43,77,.98),rgba(18,35,52,.96))}
-    .link-icon{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(135deg,rgba(161,140,255,.22),rgba(49,213,231,.16));border:1px solid rgba(161,140,255,.2);font-size:1.35rem}
-    .link-copy{min-width:0;flex:1}
-    .link-copy strong{display:block;font-size:.98rem}
-    .link-copy small{display:block;margin-top:3px;color:var(--muted);font-size:.78rem}
-    .arrow{color:#a9eaf1;font-size:1.15rem}
+    .socials{display:flex;justify-content:center;align-items:center;gap:14px;margin:22px auto 30px}
+    .social-link{width:43px;height:43px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:rgba(23,29,51,.9);color:var(--text);text-decoration:none;font-size:1.2rem;transition:transform .18s,border-color .18s,background .18s}
+    .social-link:hover{transform:translateY(-3px);border-color:rgba(139,114,255,.7);background:#252b49}
+    .social-link.youtube{color:#ff626b}
+    .social-link.instagram{color:#e7a0e8}
+    .link-card{display:flex;align-items:center;justify-content:center;min-height:58px;width:100%;padding:16px 18px;margin:14px 0;text-align:center;text-decoration:none;color:var(--text);font-weight:750;border:1px solid rgba(164,174,230,.2);border-radius:13px;background:rgba(23,29,51,.92);box-shadow:0 8px 24px rgba(0,0,0,.14);transition:transform .18s,border-color .18s,background .18s}
+    .link-card:hover{transform:translateY(-2px);border-color:rgba(139,114,255,.65);background:#202744}
     .back{display:block;margin:24px auto 0;text-align:center;color:#a9a0ff;text-decoration:none;font-size:.84rem;font-weight:700}
     .back:hover{color:#d8d2ff}
     footer{margin-top:35px;text-align:center;color:#7882a4;font-size:.73rem}
@@ -38,41 +37,14 @@
       <p>Discover more. Do more.</p>
     </header>
 
-    <a class="link-card" href="https://www.youtube.com/@ItsOftiplex" target="_blank" rel="noopener noreferrer">
-      <span class="link-icon" aria-hidden="true">▶</span>
-      <span class="link-copy">
-        <strong>YouTube</strong>
-        <small>@ItsOftiplex</small>
-      </span>
-      <span class="arrow" aria-hidden="true">↗</span>
-    </a>
+    <nav class="socials" aria-label="Social media">
+      <a class="social-link youtube" href="https://www.youtube.com/@ItsOftiplex" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">▶</a>
+      <a class="social-link instagram" href="https://www.instagram.com/itsoftiplex/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">◎</a>
+    </nav>
 
-    <a class="link-card" href="https://www.instagram.com/itsoftiplex/" target="_blank" rel="noopener noreferrer">
-      <span class="link-icon" aria-hidden="true">◎</span>
-      <span class="link-copy">
-        <strong>Instagram</strong>
-        <small>@ItsOftiplex</small>
-      </span>
-      <span class="arrow" aria-hidden="true">↗</span>
-    </a>
+    <a class="link-card" href="volt-launcher-rust.html">⚡ &nbsp; Volt Launcher Rust Edition</a>
 
-    <a class="link-card" href="volt-launcher-rust.html">
-      <span class="link-icon" aria-hidden="true">⚡</span>
-      <span class="link-copy">
-        <strong>Volt Launcher Rust Edition</strong>
-        <small>View details and download for Android</small>
-      </span>
-      <span class="arrow" aria-hidden="true">↗</span>
-    </a>
-
-    <a class="link-card" href="index.html">
-      <span class="link-icon" aria-hidden="true">🌐</span>
-      <span class="link-copy">
-        <strong>Oftiplex Hub Website</strong>
-        <small>Explore apps, software and gaming resources</small>
-      </span>
-      <span class="arrow" aria-hidden="true">↗</span>
-    </a>
+    <a class="link-card" href="index.html">🌐 &nbsp; Oftiplex Hub Website</a>
 
 
     <footer>© <span id="year">2026</span> Oftiplex Hub</footer>
