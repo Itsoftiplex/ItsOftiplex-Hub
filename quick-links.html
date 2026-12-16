@@ -16,11 +16,13 @@
     .profile h1{margin:0;font-size:1.65rem;letter-spacing:-.045em}
     .profile h1 span{color:#ff5555}
     .profile p{margin:8px 0 0;color:var(--muted);font-size:.92rem}
-    .socials{display:flex;justify-content:center;align-items:center;gap:14px;margin:22px auto 30px}
-    .social-link{width:43px;height:43px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:rgba(23,29,51,.9);color:var(--text);text-decoration:none;font-size:1.2rem;transition:transform .18s,border-color .18s,background .18s}
-    .social-link:hover{transform:translateY(-3px);border-color:rgba(139,114,255,.7);background:#252b49}
-    .social-link.youtube{color:#ff626b}
-    .social-link.instagram{color:#e7a0e8}
+    .socials{display:flex;justify-content:center;align-items:flex-start;gap:28px;margin:22px auto 30px}
+    .social-link{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:72px;color:var(--text);text-decoration:none;font-size:.78rem;font-weight:650;transition:transform .18s}
+    .social-icon{width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:rgba(23,29,51,.9);font-size:1.25rem;transition:border-color .18s,background .18s}
+    .social-link:hover{transform:translateY(-3px)}
+    .social-link:hover .social-icon{border-color:rgba(139,114,255,.7);background:#252b49}
+    .social-link.youtube .social-icon{color:#ff626b}
+    .social-link.instagram .social-icon{color:#e7a0e8}
     .link-card{display:flex;align-items:center;justify-content:center;min-height:58px;width:100%;padding:16px 18px;margin:14px 0;text-align:center;text-decoration:none;color:var(--text);font-weight:750;border:1px solid rgba(164,174,230,.2);border-radius:13px;background:rgba(23,29,51,.92);box-shadow:0 8px 24px rgba(0,0,0,.14);transition:transform .18s,border-color .18s,background .18s}
     .link-card:hover{transform:translateY(-2px);border-color:rgba(139,114,255,.65);background:#202744}
     .back{display:block;margin:24px auto 0;text-align:center;color:#a9a0ff;text-decoration:none;font-size:.84rem;font-weight:700}
@@ -38,8 +40,14 @@
     </header>
 
     <nav class="socials" aria-label="Social media">
-      <a class="social-link youtube" href="https://www.youtube.com/@ItsOftiplex" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">▶</a>
-      <a class="social-link instagram" href="https://www.instagram.com/itsoftiplex/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">◎</a>
+      <a class="social-link youtube" href="https://www.youtube.com/@ItsOftiplex" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+        <span class="social-icon" aria-hidden="true">▶</span>
+        <span>YouTube</span>
+      </a>
+      <a class="social-link instagram" href="https://www.instagram.com/itsoftiplex/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <span class="social-icon" aria-hidden="true">◎</span>
+        <span>Instagram</span>
+      </a>
     </nav>
 
     <a class="link-card" href="volt-launcher-rust.html">⚡ &nbsp; Volt Launcher Rust Edition</a>
